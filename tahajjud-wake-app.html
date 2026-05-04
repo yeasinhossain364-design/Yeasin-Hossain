@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a0005">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="তাহাজ্জুদ">
+<title>তাহাজ্জুদ অ্যাপ</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #FFD700;
+    --orange: #FF6B00;
+    --red: #FF2222;
+    --white: #FFFFFF;
+    --bg-dark: #0a0005;
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    font-family: 'Hind Siliguri', sans-serif;
+    background: var(--bg-dark);
+  }
+
+  /* ========== SCREEN SYSTEM ========== */
+  .screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+    z-index: 1;
+  }
+  .screen.active {
+    opacity: 1;
+    pointer-events: all;
+    z-index: 10;
+  }
+
+  /* ========== SCREEN 1 ========== */
+  #screen1 {
+    background: radial-gradient(ellipse at center, #1a0020 0%, #050008 70%);
+  }
+  #screen1::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 60px,
+      rgba(255,215,0,0.03) 60px, rgba(255,215,0,0.03) 61px
+    );
+    pointer-events: none;
+  }
+  .star-bg {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, rgba(255,215,0,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 80%, rgba(255,215,0,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 10% 70%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(2px 2px at 70% 60%, rgba(255,215,0,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 90%, rgba(255,215,0,0.4) 0%, transparent 100%);
+  }
+  .moon-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: moonGlow 2s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 20px #FFD700);
+    position: relative; z-index: 2;
+  }
+  @keyframes moonGlow {
+    from { filter: drop-shadow(0 0 10px #FFD700); transform: scale(1); }
+    to   { filter: drop-shadow(0 0 40px #FFD700); transform: scale(1.08); }
+  }
+  .aauzu-text {
+    font-size: clamp(20px, 5vw, 28px);
+    color: var(--gold);
+    font-weight: 600;
+    line-height: 1.6;
+    text-shadow: 0 0 20px rgba(255,215,0,0.5);
+    animation: blink 1.2s step-start infinite;
+    position: relative; z-index: 2;
+    padding: 0 10px;
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.1; }
+  }
+  .tap-hint {
+    margin-top: 50px;
+    color: rgba(255,215,0,0.5);
+    font-size: 14px;
+    animation: pulse 2s ease-in-out infinite;
+    position: relative; z-index: 2;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* ========== SCREEN 2 ========== */
+  #screen2 {
+    background: radial-gradient(ellipse at top, #001a00 0%, #000d00 60%, #000500 100%);
+  }
+  .dua-number {
+    font-size: 52px;
+    font-weight: 700;
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(255,215,0,0.8);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .dua-label {
+    font-size: 14px;
+    color: rgba(255,215,0,0.6);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+  .dua-arabic-style {
+    font-size: clamp(16px, 4vw, 22px);
+    color: #fff;
+    line-height: 2;
+    font-weight: 500;
+    background: rgba(255,215,0,0.06);
+    border: 1px solid rgba(255,215,0,0.2);
+    border-radius: 16px;
+    padding: 24px 20px;
+    animation: blink 1.5s step-start infinite;
+    position: relative; z-index: 2;
+    box-shadow: 0 0 40px rgba(255,215,0,0.08), inset 0 0 30px rgba(255,215,0,0.03);
+  }
+  .notepad-btn {
+    margin-top: 30px;
+    background: linear-gradient(135deg, #FFD700, #FF6B00);
+    color: #000;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 36px;
+    font-size: 16px;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(255,215,0,0.4);
+    position: relative; z-index: 2;
+  }
+
+  /* ========== SCREEN 3 ========== */
+  #screen3 {
+    background: radial-gradient(ellipse at center, #1a0000 0%, #0a0000 70%);
+  }
+  .warning-icon-big {
+    font-size: 90px;
+    animation: warningPulse 0.8s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 20px #FF0000);
+  }
+  @keyframes warningPulse {
+    from { transform: scale(1);   filter: drop-shadow(0 0 10px #FF0000); }
+    to   { transform: scale(1.1); filter: drop-shadow(0 0 40px #FF6B00); }
+  }
+  .warning-title {
+    font-size: clamp(32px, 9vw, 52px);
+    font-weight: 700;
+    color: var(--red);
+    text-shadow: 0 0 30px rgba(255,0,0,0.8);
+    margin: 10px 0;
+    animation: blink 0.9s step-start infinite;
+  }
+  .warning-body {
+    font-size: clamp(18px, 5vw, 26px);
+    color: var(--white);
+    line-height: 1.7;
+    font-weight: 500;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    animation: blink 1.3s step-start infinite;
+  }
+
+  /* ========== SCREEN 4 ========== */
+  #screen4 {
+    background: linear-gradient(180deg, #0d0000 0%, #1a0500 40%, #0d0000 100%);
+  }
+  .fire-icon {
+    font-size: 80px;
+    animation: fireShake 0.4s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 20px #FF6B00);
+  }
+  @keyframes fireShake {
+    from { transform: rotate(-3deg) scale(1); }
+    to   { transform: rotate(3deg) scale(1.05); }
+  }
+  .no-sleep-title {
+    font-size: clamp(22px, 6vw, 34px);
+    font-weight: 700;
+    color: var(--orange);
+    text-shadow: 0 0 20px rgba(255,107,0,0.7);
+    margin: 16px 0 12px;
+    line-height: 1.4;
+    animation: blink 1.1s step-start infinite;
+  }
+  .no-sleep-body {
+    font-size: clamp(17px, 4.5vw, 24px);
+    color: #FFE5B4;
+    line-height: 1.8;
+    font-weight: 500;
+  }
+  .tahajjud-line {
+    margin-top: 24px;
+    font-size: clamp(19px, 5vw, 28px);
+    font-weight: 700;
+    color: var(--gold);
+    text-shadow: 0 0 20px rgba(255,215,0,0.6);
+    line-height: 1.5;
+    background: rgba(255,215,0,0.08);
+    border-top: 2px solid rgba(255,215,0,0.3);
+    border-bottom: 2px solid rgba(255,215,0,0.3);
+    padding: 16px 10px;
+    width: 100%;
+  }
+
+  /* ========== PROGRESS BAR ========== */
+  .pbar-wrap {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: rgba(255,215,0,0.15);
+    z-index: 200;
+  }
+  .pbar {
+    height: 100%;
+    background: linear-gradient(90deg, #FFD700, #FF6B00);
+    width: 0%;
+    box-shadow: 0 0 8px #FFD700;
+  }
+  .pbar.animating {
+    transition: width 4.5s linear;
+    width: 100%;
+  }
+
+  /* ========== NAV DOTS ========== */
+  .nav-dots {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 50;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,215,0,0.3);
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .dot.active {
+    background: var(--gold);
+    transform: scale(1.4);
+  }
+  .swipe-hint {
+    position: fixed;
+    bottom: 56px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,215,0,0.4);
+    font-size: 12px;
+    z-index: 50;
+    white-space: nowrap;
+  }
+
+  /* ========== NOTEPAD ========== */
+  #notepadOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 100;
+    flex-direction: column;
+    padding: 20px;
+  }
+  #notepadOverlay.open { display: flex; }
+  .notepad-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .notepad-title { color: var(--gold); font-size: 20px; font-weight: 700; }
+  .close-btn {
+    background: rgba(255,215,0,0.15);
+    border: 1px solid rgba(255,215,0,0.3);
+    color: var(--gold);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-family: 'Hind Siliguri', sans-serif;
+    cursor: pointer;
+  }
+  #notepadText {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,215,0,0.2);
+    border-radius: 12px;
+    padding: 16px;
+    color: #fff;
+    font-size: 16px;
+    font-family: 'Hind Siliguri', sans-serif;
+    resize: none;
+    outline: none;
+    line-height: 1.8;
+  }
+  #notepadText::placeholder { color: rgba(255,255,255,0.3); }
+</style>
+</head>
+<body>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="screen1">
+  <div class="star-bg"></div>
+  <div class="moon-icon">🌙</div>
+  <div class="aauzu-text">
+    أَعُوذُ بِاللهِ مِنَ الشَّيْطَانِ الرَّجِيمِ<br><br>
+    আউজু বিল্লাহি মিনাশ শাইতানির রাজিম
+  </div>
+  <div class="tap-hint">← সোয়াইপ বা ট্যাপ করুন →</div>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="screen2">
+  <div class="dua-number">১</div>
+  <div class="dua-label">সকালের দোয়া</div>
+  <div class="dua-arabic-style">
+    اَلْحَمْدُ لِلَّهِ الَّذِيْ أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُوْرُ<br><br>
+    আলহামদু লিল্লা-হিল্লাযী আহ্ইয়া-না-<br>
+    বা'দা মা- আমা-তানা-<br>
+    ওয়া ইলাইহিন্ নুশূর
+  </div>
+  <button class="notepad-btn" onclick="event.stopPropagation(); openNotepad()">
+    📝 নোটপ্যাড খুলুন
+  </button>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="screen3">
+  <div class="warning-icon-big">⚠️</div>
+  <div class="warning-title">সাবধান!</div>
+  <div class="warning-body">
+    ঘুম থেকে উঠে বা বাথরুম<br>
+    থেকে এসে "আর একটু ঘুমাই"<br>
+    বলে শয়তানের ধোঁকায়<br>
+    <span style="color:#FF6B00; font-size:1.15em; font-weight:700;">ঘুমানো যাবে না!</span>
+  </div>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="screen" id="screen4">
+  <div class="fire-icon">🔥</div>
+  <div class="no-sleep-title">
+    আর কোনোভাবেই<br>ঘুমানো যাবে না!
+  </div>
+  <div class="no-sleep-body">
+    এরপর ঘুমালে মূল্যবান<br>
+    সময়গুলো নষ্ট হবে।<br>
+    স্বপ্ন পূরণ করতে হলে—
+  </div>
+  <div class="tahajjud-line">
+    🕌 তাহাজ্জুদ পড়তেই হবে! 🕌
+  </div>
+</div>
+
+<!-- PROGRESS BAR -->
+<div class="pbar-wrap"><div class="pbar" id="pbar"></div></div>
+
+<!-- NAV -->
+<div class="swipe-hint">← সোয়াইপ বা ট্যাপ →</div>
+<div class="nav-dots">
+  <div class="dot active" onclick="goTo(0)"></div>
+  <div class="dot"        onclick="goTo(1)"></div>
+  <div class="dot"        onclick="goTo(2)"></div>
+  <div class="dot"        onclick="goTo(3)"></div>
+</div>
+
+<!-- NOTEPAD -->
+<div id="notepadOverlay">
+  <div class="notepad-header">
+    <div class="notepad-title">📝 আমার নোট</div>
+    <button class="close-btn" onclick="closeNotepad()">বন্ধ করুন ✕</button>
+  </div>
+  <textarea id="notepadText" placeholder="এখানে লিখুন... আপনার লক্ষ্য, পরিকল্পনা, দোয়া..."></textarea>
+</div>
+
+<script>
+  const screens = document.querySelectorAll('.screen');
+  const dots    = document.querySelectorAll('.dot');
+  const pbar    = document.getElementById('pbar');
+  let cur       = 0;
+  let timer     = null;
+  const DELAY   = 4500;
+
+  /* ── GO TO SCREEN ── */
+  function goTo(idx) {
+    screens[cur].classList.remove('active');
+    dots[cur].classList.remove('active');
+    cur = idx;
+    screens[cur].classList.add('active');
+    dots[cur].classList.add('active');
+    resetBar();
+    scheduleNext();
+  }
+
+  /* ── AUTO-ADVANCE ── */
+  function scheduleNext() {
+    clearTimeout(timer);
+    void pbar.offsetWidth;          // force reflow
+    pbar.classList.add('animating');
+    timer = setTimeout(() => {
+      goTo((cur + 1) % screens.length);
+    }, DELAY);
+  }
+
+  /* ── PROGRESS BAR ── */
+  function resetBar() {
+    pbar.classList.remove('animating');
+    pbar.style.width = '0%';
+  }
+
+  /* ── TOUCH SWIPE ── */
+  let sx = 0, sy = 0, swiped = false;
+  document.addEventListener('touchstart', e => {
+    if (document.getElementById('notepadOverlay').classList.contains('open')) return;
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+    swiped = false;
+  }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!swiped) {
+      const dx = Math.abs(e.touches[0].clientX - sx);
+      const dy = Math.abs(e.touches[0].clientY - sy);
+      if (dx > dy && dx > 10) swiped = true;
+    }
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (document.getElementById('notepadOverlay').classList.contains('open')) return;
+    if (!swiped) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) < 45) return;
+    if (dx < 0) goTo(Math.min(cur + 1, screens.length - 1));
+    else        goTo(Math.max(cur - 1, 0));
+    swiped = false;
+  });
+
+  /* ── NOTEPAD ── */
+  function openNotepad() {
+    clearTimeout(timer);
+    resetBar();
+    const el = document.getElementById('notepadOverlay');
+    el.classList.add('open');
+    el.style.display = 'flex';
+    const saved = localStorage.getItem('tnote');
+    if (saved) document.getElementById('notepadText').value = saved;
+  }
+  function closeNotepad() {
+    const el = document.getElementById('notepadOverlay');
+    el.classList.remove('open');
+    el.style.display = 'none';
+    localStorage.setItem('tnote', document.getElementById('notepadText').value);
+    scheduleNext();
+  }
+
+  /* ── WAKE LOCK ── */
+  if ('wakeLock' in navigator) {
+    const req = () => navigator.wakeLock.request('screen').catch(() => {});
+    req();
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') req();
+    });
+  }
+
+  /* ── START ── */
+  window.addEventListener('load', () => {
+    setTimeout(scheduleNext, 500);
+  });
+</script>
+</body>
+</html>
